@@ -174,7 +174,8 @@ class CreateMembershipInput(BaseModel):
 class CreateOrganizationInput(BaseModel):
     limits: "ResourceCountsInput"
     name: str
-    owner_email: str = Field(alias="ownerEmail")
+    owner: Optional["OrganizationOwnerInput"] = None
+    owner_email: Optional[str] = Field(alias="ownerEmail", default=None)
     plan_code: str = Field(alias="planCode")
     send_invitation_email: Optional[bool] = Field(
         alias="sendInvitationEmail", default=None
@@ -515,6 +516,13 @@ class OrganizationInput(BaseModel):
     name: Optional[str] = None
     type: Optional[str] = None
     url: Optional[str] = None
+
+
+class OrganizationOwnerInput(BaseModel):
+    email: str
+    first_name: Optional[str] = Field(alias="firstName", default=None)
+    last_name: Optional[str] = Field(alias="lastName", default=None)
+    password_hash: Optional[str] = Field(alias="passwordHash", default=None)
 
 
 class ParameterInput(BaseModel):
