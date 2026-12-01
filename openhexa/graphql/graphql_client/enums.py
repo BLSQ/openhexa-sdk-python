@@ -121,7 +121,6 @@ class AssistantToolName(str, Enum):
     get_workspace = "get_workspace"
     glob_files = "glob_files"
     glob_webapp_files = "glob_webapp_files"
-    grep_files = "grep_files"
     grep_webapp_files = "grep_webapp_files"
     list_connections = "list_connections"
     list_datasets = "list_datasets"
@@ -244,6 +243,7 @@ class CreateMembershipError(str, Enum):
 
 class CreateOrganizationError(str, Enum):
     INVALID_EMAIL = "INVALID_EMAIL"
+    INVALID_OWNER = "INVALID_OWNER"
     INVALID_SHORT_NAME = "INVALID_SHORT_NAME"
     NAME_DUPLICATE = "NAME_DUPLICATE"
     PERMISSION_DENIED = "PERMISSION_DENIED"
@@ -573,19 +573,6 @@ class GlobFilesError(str, Enum):
     INVALID_PATH = "INVALID_PATH"
     NOT_FOUND = "NOT_FOUND"
     PERMISSION_DENIED = "PERMISSION_DENIED"
-
-
-class GrepFilesError(str, Enum):
-    INVALID_PATH = "INVALID_PATH"
-    INVALID_PATTERN = "INVALID_PATTERN"
-    NOT_FOUND = "NOT_FOUND"
-    PERMISSION_DENIED = "PERMISSION_DENIED"
-
-
-class GrepOutputMode(str, Enum):
-    CONTENT = "CONTENT"
-    COUNT = "COUNT"
-    FILES_WITH_MATCHES = "FILES_WITH_MATCHES"
 
 
 class IASOConnectionError(str, Enum):
