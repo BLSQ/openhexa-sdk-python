@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.23.3](https://github.com/BLSQ/openhexa-sdk-python/compare/v2.23.2...v2.23.3) (2026-12-01)
+
+
+### Bug Fixes
+
+* update GraphQL schema ([#434](https://github.com/BLSQ/openhexa-sdk-python/issues/434)) ([5256882](https://github.com/BLSQ/openhexa-sdk-python/commit/52568828b85c5ca6b3e28ffee3a4be413499de41))
+
 ## [2.23.2](https://github.com/BLSQ/openhexa-sdk-python/compare/v2.23.1...v2.23.2) (2026-11-18)
 
 
