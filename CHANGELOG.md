@@ -1,5 +1,22 @@
 # Changelog
 
+## [2.23.4](https://github.com/BLSQ/openhexa-sdk-python/compare/v2.23.3...v2.23.4) (2026-12-04)
+
+
+### Bug Fixes
+
+* **deps:** update dependency pandas to &gt;=3,&lt;3.2 ([#431](https://github.com/BLSQ/openhexa-sdk-python/issues/431)) ([c35e118](https://github.com/BLSQ/openhexa-sdk-python/commit/c35e118308c2ad69b5a2f566155981838fe395fe))
+* **deps:** update dependency rasterstats to &gt;=0.21,&lt;0.22 ([#392](https://github.com/BLSQ/openhexa-sdk-python/issues/392)) ([610bbb8](https://github.com/BLSQ/openhexa-sdk-python/commit/610bbb87195622d89ae3f2de6fb6e98282ccbc80))
+* **deps:** update dependency ruff to &gt;=0.17.6,&lt;0.18.0 ([#424](https://github.com/BLSQ/openhexa-sdk-python/issues/424)) ([d5cde57](https://github.com/BLSQ/openhexa-sdk-python/commit/d5cde57cce5de1f635e802da8f31c02504d6f7c7))
+* **deps:** update dependency setuptools to &gt;=84.2.1,&lt;84.3.0 ([#425](https://github.com/BLSQ/openhexa-sdk-python/issues/425)) ([7a464a4](https://github.com/BLSQ/openhexa-sdk-python/commit/7a464a41201eb1404573b434a5a99acc5ded0a93))
+* **deps:** update dependency sqlalchemy to ~=2.1.9 ([#419](https://github.com/BLSQ/openhexa-sdk-python/issues/419)) ([7f3f923](https://github.com/BLSQ/openhexa-sdk-python/commit/7f3f92380416c4670ae78241ad76e0869ed68162))
+
+
+### Miscellaneous
+
+* add update-graphql-schema Claude Code skill ([#436](https://github.com/BLSQ/openhexa-sdk-python/issues/436)) ([836b122](https://github.com/BLSQ/openhexa-sdk-python/commit/836b1226b42407f8195caaf8278c8d330ce9cae4))
+* **deps:** update rtcamp/action-slack-notify action to v2.4.1 ([#428](https://github.com/BLSQ/openhexa-sdk-python/issues/428)) ([186e765](https://github.com/BLSQ/openhexa-sdk-python/commit/186e765bd30de0a84e98302b33751b17abb94a14))
+
 ## [2.23.3](https://github.com/BLSQ/openhexa-sdk-python/compare/v2.23.2...v2.23.3) (2026-12-01)
 
 
