@@ -53,7 +53,7 @@ examples = [
     "geopandas>=1.1.0,<1.2.0",
     "pandas>=3,<3.2",
     "rasterio~=1.5.0",
-    "rasterstats>=0.21,<0.22",
+    "rasterstats>=0.23,<0.24",
     "setuptools>=84.2.1,<84.3.0",
     "SQLAlchemy~=2.1.9",
     "psycopg2",
