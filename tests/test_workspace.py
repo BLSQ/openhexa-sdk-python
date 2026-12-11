@@ -1,5 +1,6 @@
 """Workspace test module."""
 
+import json
 import os
 import re
 from dataclasses import make_dataclass
@@ -250,6 +251,45 @@ class TestWorkspace:
             assert custom_connection.password == password
             assert re.search("username", repr(custom_connection), re.IGNORECASE) is None
             assert re.search("password", str(custom_connection), re.IGNORECASE) is None
+
+    def test_workspace_connection_from_platform_env(self, workspace):
+        """The JSON variable set by OpenHEXA wins over the legacy variables and keeps the field codes' case."""
+        connection = {
+            "type": "CUSTOM",
+            "fields": [
+                {"code": "API_KEY", "value": "key", "secret": True},
+                {"code": "baseUrl", "value": "https://api", "secret": False},
+            ],
+        }
+        with mock.patch.dict(
+            os.environ,
+            {
+                "HEXA_CONNECTION_MY_API": json.dumps(connection),
+                "MY_API": "custom",
+                "MY_API_OTHER": "ignored",
+            },
+        ):
+            custom_connection = workspace.custom_connection(identifier="my-api")
+            assert custom_connection.API_KEY == "key"
+            assert custom_connection.baseUrl == "https://api"
+            assert not hasattr(custom_connection, "other")
+
+    def test_workspace_postgresql_connection_from_platform_env(self, workspace):
+        """Built-in types read from the JSON variable get the same renames as from the API."""
+        connection = {
+            "type": "POSTGRESQL",
+            "fields": [
+                {"code": "host", "value": "db", "secret": False},
+                {"code": "port", "value": "5432", "secret": False},
+                {"code": "username", "value": "me", "secret": False},
+                {"code": "password", "value": "pwd", "secret": True},
+                {"code": "db_name", "value": "data", "secret": False},
+            ],
+        }
+        with mock.patch.dict(os.environ, {"HEXA_CONNECTION_PG": json.dumps(connection)}):
+            postgresql_connection = workspace.postgresql_connection(identifier="pg")
+            assert postgresql_connection.database_name == "data"
+            assert postgresql_connection.port == 5432
 
     def test_connection_by_slug_warning(self, workspace):
         """Ensure that using the slug keyword argument when getting a connection generates a deprecation warning."""

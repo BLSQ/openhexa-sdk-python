@@ -3,6 +3,7 @@
 See https://docs.openhexa.com/workspaces/ for more information.
 """
 
+import json
 import os
 from dataclasses import fields, make_dataclass
 from warnings import warn
@@ -260,6 +261,17 @@ class CurrentWorkspace:
         connection_type = connection.type.upper()
         return connection_fields, connection_type
 
+    def get_connection_from_platform_env(self, identifier: str) -> tuple[dict[str, str], str] | None:
+        """Get a connection from the `HEXA_CONNECTION_<IDENTIFIER>` variable that OpenHEXA sets.
+
+        The variable holds the connection as JSON, shaped like the API answer, so field codes keep their case.
+        """
+        value = os.environ.get(f"HEXA_CONNECTION_{stringcase.constcase(identifier.lower())}")
+        if value is None:
+            return None
+        connection = json.loads(value)
+        return {f["code"]: f["value"] for f in connection["fields"]}, connection["type"].upper()
+
     def get_connection_from_env(self, identifier: str) -> tuple[dict[str, str], str] | None:
         """Get a connection by its identifier from the environment variables."""
         env_variable_prefix = stringcase.constcase(identifier.lower())
@@ -292,7 +304,7 @@ class CurrentWorkspace:
         ValueError
             If the connection does not exist
         """
-        connection = self.get_connection_from_env(identifier)
+        connection = self.get_connection_from_platform_env(identifier) or self.get_connection_from_env(identifier)
         if not connection and self._connected:
             connection = self.get_connection_from_api(identifier)
 
