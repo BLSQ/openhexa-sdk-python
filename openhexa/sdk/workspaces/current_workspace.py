@@ -221,67 +221,6 @@ class CurrentWorkspace:
         # We can remove this once we deprecate this way of running pipelines
         return os.environ["WORKSPACE_TMP_PATH"] if "WORKSPACE_TMP_PATH" in os.environ else "/home/hexa/tmp"
 
-    def _get_local_connection_fields(self, env_variable_prefix: str):
-        connection_fields = {}
-        connection_type = os.getenv(env_variable_prefix).upper()
-
-        # Get fields for the connection type, excluding base Connection fields
-        _fields = [f for f in fields(ConnectionClasses[connection_type]) if f.name != "identifier"]
-
-        if _fields:
-            for field in _fields:
-                env_var = f"{env_variable_prefix}_{field.name.upper()}"
-                connection_fields[field.name] = os.getenv(env_var)
-        else:
-            #  custom connections
-            prefix = f"{env_variable_prefix}_"
-            connection_fields = {
-                key[len(prefix) :].lower(): val for key, val in os.environ.items() if key.startswith(prefix)
-            }
-
-        # need to map the correct name for s3 and postgres connection to ensure compatibility
-        # with the one coming from the API
-        if connection_type == "S3":
-            connection_fields.pop("secret_access_key")
-            connection_fields["access_key_secret"] = os.getenv(f"{env_variable_prefix}_ACCESS_KEY_SECRET")
-        if connection_type == "POSTGRESQL":
-            connection_fields.pop("database_name")
-            connection_fields["db_name"] = os.getenv(f"{env_variable_prefix}_DB_NAME")
-
-        return connection_fields
-
-    def get_connection_from_api(self, identifier: str) -> tuple[dict[str, str], str] | None:
-        """Get a connection by its identifier from the OpenHEXA API."""
-        connection_fields: dict[str, str] = {}
-        connection = OpenHexaClient().get_connection(workspace_slug=self.slug, connection_slug=identifier.lower())
-        if not connection:
-            return None
-        for f in connection.fields:
-            connection_fields[f.code] = f.value
-        connection_type = connection.type.upper()
-        return connection_fields, connection_type
-
-    def get_connection_from_platform_env(self, identifier: str) -> tuple[dict[str, str], str] | None:
-        """Get a connection from the `HEXA_CONNECTION_<IDENTIFIER>` variable that OpenHEXA sets.
-
-        The variable holds the connection as JSON, shaped like the API answer, so field codes keep their case.
-        """
-        value = os.environ.get(f"HEXA_CONNECTION_{stringcase.constcase(identifier.lower())}")
-        if value is None:
-            return None
-        connection = json.loads(value)
-        return {f["code"]: f["value"] for f in connection["fields"]}, connection["type"].upper()
-
-    def get_connection_from_env(self, identifier: str) -> tuple[dict[str, str], str] | None:
-        """Get a connection by its identifier from the environment variables."""
-        env_variable_prefix = stringcase.constcase(identifier.lower())
-        try:
-            connection_type = os.environ[f"{env_variable_prefix}"].upper()
-            connection_fields = self._get_local_connection_fields(env_variable_prefix)
-            return connection_fields, connection_type
-        except KeyError:
-            return None
-
     def get_connection(
         self, identifier: str
     ) -> (
@@ -339,6 +278,67 @@ class CurrentWorkspace:
             return dataclass(identifier=identifier, **connection_fields)
 
         return ConnectionClasses[connection_type](identifier=identifier, **connection_fields)
+
+    def get_connection_from_api(self, identifier: str) -> tuple[dict[str, str], str] | None:
+        """Get a connection by its identifier from the OpenHEXA API."""
+        connection_fields: dict[str, str] = {}
+        connection = OpenHexaClient().get_connection(workspace_slug=self.slug, connection_slug=identifier.lower())
+        if not connection:
+            return None
+        for f in connection.fields:
+            connection_fields[f.code] = f.value
+        connection_type = connection.type.upper()
+        return connection_fields, connection_type
+
+    def get_connection_from_platform_env(self, identifier: str) -> tuple[dict[str, str], str] | None:
+        """Get a connection from the `HEXA_CONNECTION_<IDENTIFIER>` variable that OpenHEXA sets.
+
+        The variable holds the connection as JSON, shaped like the API answer, so field codes keep their case.
+        """
+        value = os.environ.get(f"HEXA_CONNECTION_{stringcase.constcase(identifier.lower())}")
+        if value is None:
+            return None
+        connection = json.loads(value)
+        return {f["code"]: f["value"] for f in connection["fields"]}, connection["type"].upper()
+
+    def get_connection_from_env(self, identifier: str) -> tuple[dict[str, str], str] | None:
+        """Get a connection by its identifier from the environment variables."""
+        env_variable_prefix = stringcase.constcase(identifier.lower())
+        try:
+            connection_type = os.environ[f"{env_variable_prefix}"].upper()
+            connection_fields = self._get_local_connection_fields(env_variable_prefix)
+            return connection_fields, connection_type
+        except KeyError:
+            return None
+
+    def _get_local_connection_fields(self, env_variable_prefix: str):
+        connection_fields = {}
+        connection_type = os.getenv(env_variable_prefix).upper()
+
+        # Get fields for the connection type, excluding base Connection fields
+        _fields = [f for f in fields(ConnectionClasses[connection_type]) if f.name != "identifier"]
+
+        if _fields:
+            for field in _fields:
+                env_var = f"{env_variable_prefix}_{field.name.upper()}"
+                connection_fields[field.name] = os.getenv(env_var)
+        else:
+            #  custom connections
+            prefix = f"{env_variable_prefix}_"
+            connection_fields = {
+                key[len(prefix) :].lower(): val for key, val in os.environ.items() if key.startswith(prefix)
+            }
+
+        # need to map the correct name for s3 and postgres connection to ensure compatibility
+        # with the one coming from the API
+        if connection_type == "S3":
+            connection_fields.pop("secret_access_key")
+            connection_fields["access_key_secret"] = os.getenv(f"{env_variable_prefix}_ACCESS_KEY_SECRET")
+        if connection_type == "POSTGRESQL":
+            connection_fields.pop("database_name")
+            connection_fields["db_name"] = os.getenv(f"{env_variable_prefix}_DB_NAME")
+
+        return connection_fields
 
     def dhis2_connection(self, identifier: str = None, slug: str = None) -> DHIS2Connection:
         """Get a DHIS2 connection by its identifier.
