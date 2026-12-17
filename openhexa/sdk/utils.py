@@ -10,7 +10,7 @@ import typing
 import httpx
 import requests
 
-from openhexa.graphql import BaseOpenHexaClient
+from openhexa.graphql import AuthenticationError, BaseOpenHexaClient, is_unauthenticated
 from openhexa.utils import create_requests_session
 
 
@@ -109,6 +109,8 @@ def graphql(operation: str, variables: dict[str | typing.Any] | None = None) -> 
 
     body = req.json()
     if "errors" in body:
+        if is_unauthenticated(body["errors"]):
+            raise AuthenticationError.from_errors_dicts(body["errors"], data=body.get("data"))
         raise Exception(body["errors"])
 
     return body["data"]
