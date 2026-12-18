@@ -139,6 +139,7 @@ class AuthorizeMCPConnectionError(str, Enum):
     CLIENT_NOT_FOUND = "CLIENT_NOT_FOUND"
     ORGANIZATION_NOT_FOUND = "ORGANIZATION_NOT_FOUND"
     TOOL_NOT_FOUND = "TOOL_NOT_FOUND"
+    WORKSPACE_AI_DISABLED = "WORKSPACE_AI_DISABLED"
     WORKSPACE_NOT_FOUND = "WORKSPACE_NOT_FOUND"
 
 
@@ -169,6 +170,8 @@ class CreateAccessmodAccessibilityAnalysisError(str, Enum):
 
 
 class CreateAccessmodFileError(str, Enum):
+    INVALID_URI = "INVALID_URI"
+    TOO_MANY_UPLOADS = "TOO_MANY_UPLOADS"
     URI_DUPLICATE = "URI_DUPLICATE"
 
 
@@ -495,6 +498,16 @@ class DisableTwoFactorError(str, Enum):
     NOT_ENABLED = "NOT_ENABLED"
 
 
+class DuplicateWorkspaceError(str, Enum):
+    COPY_ALREADY_RUNNING = "COPY_ALREADY_RUNNING"
+    DATABASE_IN_USE = "DATABASE_IN_USE"
+    INVALID_COUNTRY = "INVALID_COUNTRY"
+    INVALID_NAME = "INVALID_NAME"
+    PERMISSION_DENIED = "PERMISSION_DENIED"
+    WORKSPACES_LIMIT_REACHED = "WORKSPACES_LIMIT_REACHED"
+    WORKSPACE_NOT_FOUND = "WORKSPACE_NOT_FOUND"
+
+
 class EditWebappFileError(str, Enum):
     BINARY_FILE = "BINARY_FILE"
     FILE_TOO_LARGE = "FILE_TOO_LARGE"
@@ -588,6 +601,7 @@ class IASOMetadataType(str, Enum):
 
 class InviteOrganizationMemberError(str, Enum):
     ALREADY_MEMBER = "ALREADY_MEMBER"
+    EMAIL_DOMAIN_NOT_ALLOWED = "EMAIL_DOMAIN_NOT_ALLOWED"
     INVALID_LANGUAGE = "INVALID_LANGUAGE"
     ORGANIZATION_NOT_FOUND = "ORGANIZATION_NOT_FOUND"
     PERMISSION_DENIED = "PERMISSION_DENIED"
@@ -597,6 +611,7 @@ class InviteOrganizationMemberError(str, Enum):
 
 class InviteWorkspaceMembershipError(str, Enum):
     ALREADY_EXISTS = "ALREADY_EXISTS"
+    EMAIL_DOMAIN_NOT_ALLOWED = "EMAIL_DOMAIN_NOT_ALLOWED"
     INVALID_LANGUAGE = "INVALID_LANGUAGE"
     PERMISSION_DENIED = "PERMISSION_DENIED"
     USER_NOT_FOUND = "USER_NOT_FOUND"
@@ -1014,6 +1029,7 @@ class UpdateMCPConnectionError(str, Enum):
     NOT_FOUND = "NOT_FOUND"
     ORGANIZATION_NOT_FOUND = "ORGANIZATION_NOT_FOUND"
     TOOL_NOT_FOUND = "TOOL_NOT_FOUND"
+    WORKSPACE_AI_DISABLED = "WORKSPACE_AI_DISABLED"
     WORKSPACE_NOT_FOUND = "WORKSPACE_NOT_FOUND"
 
 
@@ -1133,6 +1149,11 @@ class VerifyDeviceError(str, Enum):
     NO_DEVICE = "NO_DEVICE"
 
 
+class VerifyTwoFactorLoginError(str, Enum):
+    INVALID_OTP = "INVALID_OTP"
+    NO_DEVICE = "NO_DEVICE"
+
+
 class WebappOperationScope(str, Enum):
     DATABASE_READ = "DATABASE_READ"
     DATASETS_READ = "DATASETS_READ"
@@ -1148,6 +1169,42 @@ class WebappType(str, Enum):
     IFRAME = "IFRAME"
     STATIC = "STATIC"
     SUPERSET = "SUPERSET"
+
+
+class WorkspaceCopyResource(str, Enum):
+    CONNECTIONS = "CONNECTIONS"
+    DATABASE = "DATABASE"
+    DATASETS = "DATASETS"
+    FILES = "FILES"
+    PIPELINES = "PIPELINES"
+    WEBAPPS = "WEBAPPS"
+
+
+class WorkspaceCopyRunStatus(str, Enum):
+    FAILED = "FAILED"
+    QUEUED = "QUEUED"
+    RUNNING = "RUNNING"
+    SUCCESS = "SUCCESS"
+    SUCCESS_WITH_ERRORS = "SUCCESS_WITH_ERRORS"
+
+
+class WorkspaceCopyStepName(str, Enum):
+    CONNECTIONS = "CONNECTIONS"
+    DATABASE = "DATABASE"
+    DATASETS = "DATASETS"
+    FILES = "FILES"
+    PIPELINES = "PIPELINES"
+    WEBAPPS = "WEBAPPS"
+    WORKSPACE = "WORKSPACE"
+
+
+class WorkspaceCopyStepStatus(str, Enum):
+    FAILED = "FAILED"
+    PENDING = "PENDING"
+    RUNNING = "RUNNING"
+    SUCCESS = "SUCCESS"
+    SUCCESS_WITH_ERRORS = "SUCCESS_WITH_ERRORS"
+    SUCCESS_WITH_WARNINGS = "SUCCESS_WITH_WARNINGS"
 
 
 class WorkspaceInvitationStatus(str, Enum):

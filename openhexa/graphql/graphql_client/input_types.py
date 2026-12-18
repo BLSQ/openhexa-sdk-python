@@ -24,6 +24,7 @@ from .enums import (
     SavedQueryParameterType,
     SavedQueryVisibility,
     WebappOperationScope,
+    WorkspaceCopyResource,
     WorkspaceMembershipRole,
 )
 
@@ -407,6 +408,17 @@ class DisableTwoFactorInput(BaseModel):
     token: str
 
 
+class DuplicateWorkspaceInput(BaseModel):
+    all_dataset_versions: Optional[bool] = Field(
+        alias="allDatasetVersions", default=False
+    )
+    countries: Optional[List["CountryInput"]] = None
+    include_connection_secrets: bool = Field(alias="includeConnectionSecrets")
+    name: str
+    resources: List[WorkspaceCopyResource]
+    workspace_slug: str = Field(alias="workspaceSlug")
+
+
 class EditWebappFileInput(BaseModel):
     id: Any
     new_string: str = Field(alias="newString")
@@ -559,11 +571,6 @@ class PipelineParameterChoicesFromFileInput(BaseModel):
     column: Optional[str] = None
     format: Optional[PipelineParameterChoicesFileFormat] = None
     path: str
-
-
-class PipelineTokenInput(BaseModel):
-    pipeline_code: str = Field(alias="pipelineCode")
-    workspace_slug: str = Field(alias="workspaceSlug")
 
 
 class PrepareAccessmodFileDownloadInput(BaseModel):
@@ -955,6 +962,7 @@ class UpdateWebappSourceInput(BaseModel):
 
 
 class UpdateWorkspaceInput(BaseModel):
+    ai_enabled: Optional[bool] = Field(alias="aiEnabled", default=None)
     configuration: Optional[Any] = None
     countries: Optional[List["CountryInput"]] = None
     description: Optional[str] = None
@@ -1002,6 +1010,10 @@ class VerifyDeviceInput(BaseModel):
     token: Optional[str] = None
 
 
+class VerifyTwoFactorLoginInput(BaseModel):
+    token: str
+
+
 class WebappFileInput(BaseModel):
     content: str
     encoding: Optional[FileEncoding] = FileEncoding.TEXT
@@ -1042,6 +1054,7 @@ CreatePipelineVersionInput.model_rebuild()
 CreateSavedQueryInput.model_rebuild()
 CreateWebappInput.model_rebuild()
 CreateWorkspaceInput.model_rebuild()
+DuplicateWorkspaceInput.model_rebuild()
 ExecuteSavedQueryInput.model_rebuild()
 InviteOrganizationMemberInput.model_rebuild()
 ParameterInput.model_rebuild()
