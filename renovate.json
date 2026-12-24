@@ -2,5 +2,30 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended"
+  ],
+  "platformAutomerge": false,
+  "packageRules": [
+    {
+      "description": "Automerge minor and patch updates of dev tooling once CI is green",
+      "matchManagers": ["pep621"],
+      "matchPackageNames": [
+        "ruff",
+        "pytest",
+        "pytest-cov",
+        "build",
+        "pre-commit",
+        "httmock",
+        "setuptools"
+      ],
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true
+    },
+    {
+      "description": "Automerge minor, patch and digest updates of GitHub Actions once CI is green (not the Python version used in workflows)",
+      "matchManagers": ["github-actions"],
+      "matchDepTypes": ["action"],
+      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "automerge": true
+    }
   ]
 }
