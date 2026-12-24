@@ -4,76 +4,6 @@
 from enum import Enum
 
 
-class AccessmodAccessRequestStatus(str, Enum):
-    APPROVED = "APPROVED"
-    DENIED = "DENIED"
-    PENDING = "PENDING"
-
-
-class AccessmodAccessibilityAnalysisAlgorithm(str, Enum):
-    ANISOTROPIC = "ANISOTROPIC"
-    ISOTROPIC = "ISOTROPIC"
-
-
-class AccessmodAnalysisStatus(str, Enum):
-    DRAFT = "DRAFT"
-    FAILED = "FAILED"
-    QUEUED = "QUEUED"
-    READY = "READY"
-    RUNNING = "RUNNING"
-    SUCCESS = "SUCCESS"
-
-
-class AccessmodAnalysisType(str, Enum):
-    ACCESSIBILITY = "ACCESSIBILITY"
-    GEOGRAPHIC_COVERAGE = "GEOGRAPHIC_COVERAGE"
-    ZONAL_STATISTICS = "ZONAL_STATISTICS"
-
-
-class AccessmodFilesetFormat(str, Enum):
-    RASTER = "RASTER"
-    TABULAR = "TABULAR"
-    VECTOR = "VECTOR"
-
-
-class AccessmodFilesetMode(str, Enum):
-    AUTOMATIC_ACQUISITION = "AUTOMATIC_ACQUISITION"
-    USER_INPUT = "USER_INPUT"
-
-
-class AccessmodFilesetRoleCode(str, Enum):
-    BARRIER = "BARRIER"
-    BOUNDARIES = "BOUNDARIES"
-    COVERAGE = "COVERAGE"
-    DEM = "DEM"
-    FRICTION_SURFACE = "FRICTION_SURFACE"
-    GEOMETRY = "GEOMETRY"
-    HEALTH_FACILITIES = "HEALTH_FACILITIES"
-    LAND_COVER = "LAND_COVER"
-    POPULATION = "POPULATION"
-    STACK = "STACK"
-    TRANSPORT_NETWORK = "TRANSPORT_NETWORK"
-    TRAVEL_TIMES = "TRAVEL_TIMES"
-    WATER = "WATER"
-    ZONAL_STATISTICS = "ZONAL_STATISTICS"
-    ZONAL_STATISTICS_TABLE = "ZONAL_STATISTICS_TABLE"
-
-
-class AccessmodFilesetStatus(str, Enum):
-    INVALID = "INVALID"
-    PENDING = "PENDING"
-    TO_ACQUIRE = "TO_ACQUIRE"
-    VALID = "VALID"
-    VALIDATING = "VALIDATING"
-
-
-class AccessmodProjectOrder(str, Enum):
-    NAME_ASC = "NAME_ASC"
-    NAME_DESC = "NAME_DESC"
-    UPDATED_AT_ASC = "UPDATED_AT_ASC"
-    UPDATED_AT_DESC = "UPDATED_AT_DESC"
-
-
 class AddOrganizationMemberError(str, Enum):
     PERMISSION_DENIED = "PERMISSION_DENIED"
 
@@ -96,10 +26,6 @@ class AiModel(str, Enum):
 class AiProvider(str, Enum):
     anthropic = "anthropic"
     managed = "managed"
-
-
-class ApproveAccessmodAccessRequestError(str, Enum):
-    INVALID = "INVALID"
 
 
 class ArchiveWorkspaceError(str, Enum):
@@ -163,37 +89,6 @@ class ConvertExternalCollaboratorToMemberError(str, Enum):
     PERMISSION_DENIED = "PERMISSION_DENIED"
     USERS_LIMIT_REACHED = "USERS_LIMIT_REACHED"
     USER_NOT_FOUND = "USER_NOT_FOUND"
-
-
-class CreateAccessmodAccessibilityAnalysisError(str, Enum):
-    NAME_DUPLICATE = "NAME_DUPLICATE"
-
-
-class CreateAccessmodFileError(str, Enum):
-    INVALID_URI = "INVALID_URI"
-    TOO_MANY_UPLOADS = "TOO_MANY_UPLOADS"
-    URI_DUPLICATE = "URI_DUPLICATE"
-
-
-class CreateAccessmodFilesetError(str, Enum):
-    NAME_DUPLICATE = "NAME_DUPLICATE"
-    PERMISSION_DENIED = "PERMISSION_DENIED"
-
-
-class CreateAccessmodProjectError(str, Enum):
-    NAME_DUPLICATE = "NAME_DUPLICATE"
-    PERMISSION_DENIED = "PERMISSION_DENIED"
-
-
-class CreateAccessmodProjectMemberError(str, Enum):
-    ALREADY_EXISTS = "ALREADY_EXISTS"
-    NOT_FOUND = "NOT_FOUND"
-    NOT_IMPLEMENTED = "NOT_IMPLEMENTED"
-    PERMISSION_DENIED = "PERMISSION_DENIED"
-
-
-class CreateAccessmodZonalStatisticsError(str, Enum):
-    NAME_DUPLICATE = "NAME_DUPLICATE"
 
 
 class CreateAssistantConversationError(str, Enum):
@@ -361,27 +256,6 @@ class DeclineWorkspaceInvitationError(str, Enum):
     PERMISSION_DENIED = "PERMISSION_DENIED"
 
 
-class DeleteAccessmodAnalysisError(str, Enum):
-    DELETE_FAILED = "DELETE_FAILED"
-    NOT_FOUND = "NOT_FOUND"
-
-
-class DeleteAccessmodFilesetError(str, Enum):
-    FILESET_IN_USE = "FILESET_IN_USE"
-    NOT_FOUND = "NOT_FOUND"
-
-
-class DeleteAccessmodProjectError(str, Enum):
-    NOT_FOUND = "NOT_FOUND"
-    PERMISSION_DENIED = "PERMISSION_DENIED"
-
-
-class DeleteAccessmodProjectMemberError(str, Enum):
-    NOT_FOUND = "NOT_FOUND"
-    NOT_IMPLEMENTED = "NOT_IMPLEMENTED"
-    PERMISSION_DENIED = "PERMISSION_DENIED"
-
-
 class DeleteBucketObjectError(str, Enum):
     INVALID_PATH = "INVALID_PATH"
     NOT_FOUND = "NOT_FOUND"
@@ -487,10 +361,6 @@ class DeleteWorkspaceInvitationError(str, Enum):
 class DeleteWorkspaceMemberError(str, Enum):
     MEMBERSHIP_NOT_FOUND = "MEMBERSHIP_NOT_FOUND"
     PERMISSION_DENIED = "PERMISSION_DENIED"
-
-
-class DenyAccessmodAccessRequestError(str, Enum):
-    INVALID = "INVALID"
 
 
 class DisableTwoFactorError(str, Enum):
@@ -624,6 +494,7 @@ class IssueWorkspaceTokenError(str, Enum):
     CONFIG_MISSING_PRIVATE_KEY = "CONFIG_MISSING_PRIVATE_KEY"
     INPUT_INVALID = "INPUT_INVALID"
     MEMBERSHIP_REQUIRED = "MEMBERSHIP_REQUIRED"
+    PERMISSION_DENIED = "PERMISSION_DENIED"
     ROLE_UNRESOLVED = "ROLE_UNRESOLVED"
     WORKSPACE_NOT_FOUND = "WORKSPACE_NOT_FOUND"
 
@@ -633,10 +504,6 @@ class JoinWorkspaceError(str, Enum):
     ALREADY_EXISTS = "ALREADY_EXISTS"
     INVITATION_NOT_FOUND = "INVITATION_NOT_FOUND"
     PERMISSION_DENIED = "PERMISSION_DENIED"
-
-
-class LaunchAccessmodAnalysisError(str, Enum):
-    LAUNCH_FAILED = "LAUNCH_FAILED"
 
 
 class LaunchNotebookServerError(str, Enum):
@@ -893,12 +760,6 @@ class RemoveWebappFromShortcutsError(str, Enum):
     ITEM_NOT_FOUND = "ITEM_NOT_FOUND"
 
 
-class RequestAccessmodAccessError(str, Enum):
-    ALREADY_EXISTS = "ALREADY_EXISTS"
-    INVALID = "INVALID"
-    MUST_ACCEPT_TOS = "MUST_ACCEPT_TOS"
-
-
 class ResendOrganizationInvitationError(str, Enum):
     INVITATION_NOT_FOUND = "INVITATION_NOT_FOUND"
     PERMISSION_DENIED = "PERMISSION_DENIED"
@@ -966,38 +827,11 @@ class SignupError(str, Enum):
     SELF_REGISTRATION_DISABLED = "SELF_REGISTRATION_DISABLED"
 
 
-class UpdateAccessmodAccessibilityAnalysisError(str, Enum):
-    NAME_DUPLICATE = "NAME_DUPLICATE"
-    NOT_FOUND = "NOT_FOUND"
-
-
-class UpdateAccessmodFilesetError(str, Enum):
-    NAME_DUPLICATE = "NAME_DUPLICATE"
-    NOT_FOUND = "NOT_FOUND"
-    PERMISSION_DENIED = "PERMISSION_DENIED"
-
-
-class UpdateAccessmodProjectError(str, Enum):
-    NAME_DUPLICATE = "NAME_DUPLICATE"
-    NOT_FOUND = "NOT_FOUND"
-    PERMISSION_DENIED = "PERMISSION_DENIED"
-
-
-class UpdateAccessmodProjectMemberError(str, Enum):
-    NOT_FOUND = "NOT_FOUND"
-    NOT_IMPLEMENTED = "NOT_IMPLEMENTED"
-    PERMISSION_DENIED = "PERMISSION_DENIED"
-
-
-class UpdateAccessmodZonalStatisticsError(str, Enum):
-    NAME_DUPLICATE = "NAME_DUPLICATE"
-    NOT_FOUND = "NOT_FOUND"
-
-
 class UpdateConnectionError(str, Enum):
     INVALID_SLUG = "INVALID_SLUG"
     NOT_FOUND = "NOT_FOUND"
     PERMISSION_DENIED = "PERMISSION_DENIED"
+    SECRET_VALUE_REQUIRED = "SECRET_VALUE_REQUIRED"
 
 
 class UpdateDAGError(str, Enum):
