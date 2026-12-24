@@ -7,7 +7,6 @@ from pydantic import Field
 
 from .base_model import BaseModel
 from .enums import (
-    AccessmodAccessibilityAnalysisAlgorithm,
     ConnectionType,
     DatasetVisibility,
     FileEncoding,
@@ -17,7 +16,6 @@ from .enums import (
     OrderByDirection,
     OrganizationMembershipRole,
     ParameterWidget,
-    PermissionMode,
     PipelineFunctionalType,
     PipelineNotificationLevel,
     PipelineParameterChoicesFileFormat,
@@ -49,10 +47,6 @@ class AddWebappToShortcutsInput(BaseModel):
     webapp_id: Any = Field(alias="webappId")
 
 
-class ApproveAccessmodAccessRequestInput(BaseModel):
-    id: str
-
-
 class ArchiveWorkspaceInput(BaseModel):
     slug: str
 
@@ -81,46 +75,6 @@ class CountryInput(BaseModel):
     code: str
     flag: Optional[str] = None
     name: Optional[str] = None
-
-
-class CreateAccessmodAccessibilityAnalysisInput(BaseModel):
-    name: str
-    project_id: str = Field(alias="projectId")
-
-
-class CreateAccessmodFileInput(BaseModel):
-    fileset_id: str = Field(alias="filesetId")
-    mime_type: str = Field(alias="mimeType")
-    uri: str
-
-
-class CreateAccessmodFilesetInput(BaseModel):
-    automatic: Optional[bool] = None
-    metadata: Optional[Any] = None
-    name: str
-    project_id: str = Field(alias="projectId")
-    role_id: str = Field(alias="roleId")
-
-
-class CreateAccessmodProjectInput(BaseModel):
-    country: "CountryInput"
-    crs: int
-    description: Optional[str] = None
-    extent: Optional[List[List[float]]] = None
-    name: str
-    spatial_resolution: int = Field(alias="spatialResolution")
-
-
-class CreateAccessmodProjectMemberInput(BaseModel):
-    mode: PermissionMode
-    project_id: str = Field(alias="projectId")
-    team_id: Optional[str] = Field(alias="teamId", default=None)
-    user_id: Optional[str] = Field(alias="userId", default=None)
-
-
-class CreateAccessmodZonalStatisticsInput(BaseModel):
-    name: str
-    project_id: str = Field(alias="projectId")
 
 
 class CreateAssistantConversationInput(BaseModel):
@@ -288,22 +242,6 @@ class DeclineWorkspaceInvitationInput(BaseModel):
     invitation_id: Any = Field(alias="invitationId")
 
 
-class DeleteAccessmodAnalysisInput(BaseModel):
-    id: str
-
-
-class DeleteAccessmodFilesetInput(BaseModel):
-    id: str
-
-
-class DeleteAccessmodProjectInput(BaseModel):
-    id: str
-
-
-class DeleteAccessmodProjectMemberInput(BaseModel):
-    id: str
-
-
 class DeleteBucketObjectInput(BaseModel):
     object_key: str = Field(alias="objectKey")
     workspace_slug: str = Field(alias="workspaceSlug")
@@ -400,10 +338,6 @@ class DeleteWorkspaceMemberInput(BaseModel):
     membership_id: Any = Field(alias="membershipId")
 
 
-class DenyAccessmodAccessRequestInput(BaseModel):
-    id: str
-
-
 class DisableTwoFactorInput(BaseModel):
     token: str
 
@@ -498,10 +432,6 @@ class JoinWorkspaceInput(BaseModel):
     invitation_id: Any = Field(alias="invitationId")
 
 
-class LaunchAccessmodAnalysisInput(BaseModel):
-    id: str
-
-
 class LaunchNotebookServerInput(BaseModel):
     workspace_slug: str = Field(alias="workspaceSlug")
 
@@ -573,19 +503,6 @@ class PipelineParameterChoicesFromFileInput(BaseModel):
     path: str
 
 
-class PrepareAccessmodFileDownloadInput(BaseModel):
-    file_id: str = Field(alias="fileId")
-
-
-class PrepareAccessmodFileUploadInput(BaseModel):
-    fileset_id: str = Field(alias="filesetId")
-    mime_type: str = Field(alias="mimeType")
-
-
-class PrepareAccessmodFilesetVisualizationDownloadInput(BaseModel):
-    id: str
-
-
 class PrepareDownloadURLInput(BaseModel):
     uri: Any
 
@@ -625,13 +542,6 @@ class RemoveFromFavoritesInput(BaseModel):
 
 class RemoveWebappFromShortcutsInput(BaseModel):
     webapp_id: Any = Field(alias="webappId")
-
-
-class RequestAccessmodAccessInput(BaseModel):
-    accept_tos: bool = Field(alias="acceptTos")
-    email: str
-    first_name: str = Field(alias="firstName")
-    last_name: str = Field(alias="lastName")
 
 
 class ResendOrganizationInvitationInput(BaseModel):
@@ -724,58 +634,10 @@ class SupersetSourceInput(BaseModel):
 
 
 class TestConnectionInput(BaseModel):
+    connection_id: Optional[Any] = Field(alias="connectionId", default=None)
     fields: List["ConnectionFieldInput"]
     type: ConnectionType
     workspace_slug: str = Field(alias="workspaceSlug")
-
-
-class UpdateAccessmodAccessibilityAnalysisInput(BaseModel):
-    algorithm: Optional[AccessmodAccessibilityAnalysisAlgorithm] = None
-    barrier_id: Optional[str] = Field(alias="barrierId", default=None)
-    dem_id: Optional[str] = Field(alias="demId", default=None)
-    health_facilities_id: Optional[str] = Field(
-        alias="healthFacilitiesId", default=None
-    )
-    id: str
-    invert_direction: Optional[bool] = Field(alias="invertDirection", default=None)
-    knight_move: Optional[bool] = Field(alias="knightMove", default=None)
-    land_cover_id: Optional[str] = Field(alias="landCoverId", default=None)
-    max_travel_time: Optional[int] = Field(alias="maxTravelTime", default=None)
-    moving_speeds: Optional[Any] = Field(alias="movingSpeeds", default=None)
-    name: Optional[str] = None
-    stack_id: Optional[str] = Field(alias="stackId", default=None)
-    stack_priorities: Optional[Any] = Field(alias="stackPriorities", default=None)
-    transport_network_id: Optional[str] = Field(
-        alias="transportNetworkId", default=None
-    )
-    water_all_touched: Optional[bool] = Field(alias="waterAllTouched", default=None)
-    water_id: Optional[str] = Field(alias="waterId", default=None)
-
-
-class UpdateAccessmodFilesetInput(BaseModel):
-    id: str
-    metadata: Optional[Any] = None
-    name: Optional[str] = None
-
-
-class UpdateAccessmodProjectInput(BaseModel):
-    description: Optional[str] = None
-    id: str
-    name: Optional[str] = None
-
-
-class UpdateAccessmodProjectMemberInput(BaseModel):
-    id: str
-    mode: PermissionMode
-
-
-class UpdateAccessmodZonalStatisticsInput(BaseModel):
-    boundaries_id: Optional[str] = Field(alias="boundariesId", default=None)
-    id: str
-    name: Optional[str] = None
-    population_id: Optional[str] = Field(alias="populationId", default=None)
-    time_thresholds: Optional[Any] = Field(alias="timeThresholds", default=None)
-    travel_times_id: Optional[str] = Field(alias="travelTimesId", default=None)
 
 
 class UpdateConnectionInput(BaseModel):
@@ -1044,7 +906,6 @@ class WriteFileContentInput(BaseModel):
     workspace_slug: str = Field(alias="workspaceSlug")
 
 
-CreateAccessmodProjectInput.model_rebuild()
 CreateConnectionInput.model_rebuild()
 CreateDatasetInput.model_rebuild()
 CreateDatasetVersionInput.model_rebuild()
